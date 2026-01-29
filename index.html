@@ -61,7 +61,6 @@
             font-size: 1.4rem;
             letter-spacing: 1px;
             color: var(--accent-gold);
-            text-transform: none;
         }
 
         nav ul {
@@ -76,11 +75,6 @@
             font-size: 0.85rem;
             font-weight: 700;
             text-transform: uppercase;
-            transition: 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: var(--accent-gold);
         }
 
         /* --- Hero Section --- */
@@ -103,13 +97,6 @@
             text-transform: uppercase;
         }
 
-        .hero-content p {
-            max-width: 700px;
-            margin: 0 auto 2.5rem;
-            font-size: 1.1rem;
-            color: #ddd;
-        }
-
         .btn {
             background-color: var(--accent-orange);
             color: white;
@@ -118,14 +105,7 @@
             border-radius: 4px;
             font-weight: 800;
             text-transform: uppercase;
-            transition: 0.3s;
             display: inline-block;
-            box-shadow: 0 4px 15px rgba(230, 81, 0, 0.4);
-        }
-
-        .btn:hover {
-            background-color: #ff6d00;
-            transform: translateY(-3px);
         }
 
         /* --- Products Section --- */
@@ -155,13 +135,7 @@
             background: var(--dark-army);
             border-radius: 12px;
             overflow: hidden;
-            transition: 0.4s;
             border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
 
         .product-card img {
@@ -170,39 +144,20 @@
             object-fit: cover;
         }
 
-        .product-info {
-            padding: 25px;
-        }
+        .product-info { padding: 25px; }
+        .price { color: var(--accent-gold); font-weight: 700; display: block; margin-bottom: 10px; }
 
-        .product-info h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.4rem;
-            margin-bottom: 10px;
-        }
-
-        .price {
-            color: var(--accent-gold);
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .product-info p {
-            font-size: 0.9rem;
-            color: var(--soft-gray);
-            margin-bottom: 20px;
-        }
-
-        /* --- Order Form --- */
+        /* --- Order Form (DI TENGAH & RESPONSIF) --- */
         .order-section {
             padding: 100px 5%;
             background: var(--dark-army);
+            display: flex;
+            justify-content: center; /* Mengetengahkan secara Horizontal */
         }
 
         .form-container {
-            max-width: 700px;
-            margin: 0 auto;
+            width: 100%;
+            max-width: 600px; /* Lebar maksimal form */
             background: #263228;
             padding: 40px;
             border-radius: 15px;
@@ -212,6 +167,7 @@
 
         .form-group {
             margin-bottom: 20px;
+            text-align: left;
         }
 
         label {
@@ -232,11 +188,6 @@
             font-family: inherit;
         }
 
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--accent-gold);
-        }
-
         .submit-btn {
             width: 100%;
             padding: 15px;
@@ -246,54 +197,20 @@
             border-radius: 6px;
             font-weight: 700;
             cursor: pointer;
-            font-size: 1rem;
-            transition: 0.3s;
             text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .submit-btn:hover {
-            background: #128C7E;
-            transform: scale(1.02);
         }
 
         /* --- Mobile Responsiveness --- */
         @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                padding: 15px 5%;
-            }
-
-            .logo {
-                margin-bottom: 15px;
-            }
-
-            nav ul {
-                gap: 15px;
-            }
-
-            nav ul li a {
-                font-size: 0.75rem;
-            }
-
-            .hero {
-                height: 80vh;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .form-container {
-                padding: 25px;
-            }
+            header { flex-direction: column; padding: 15px 5%; }
+            .form-container { padding: 25px; }
+            .hero { height: 80vh; }
         }
 
         footer {
-            padding: 50px 5%;
+            padding: 30px;
             text-align: center;
             background: #161d17;
-            border-top: 1px solid rgba(255,255,255,0.05);
         }
     </style>
 </head>
@@ -316,7 +233,7 @@
     <section id="home" class="hero">
         <div class="hero-content">
             <h2>Jaket M65 Alternatif</h2>
-            <p>Jaket militer klasik untuk petualang sejati. Produk ini tersedia melalui sistem Pre-Order (PO) dan akan diproses 4–5 hari setelah konfirmasi pembayaran.</p>
+            <p>Jaket militer klasik untuk petualang sejati. Produk ini Pre-Order (PO) 4–5 hari.</p>
             <a href="#order" class="btn">Mulai Pemesanan</a>
         </div>
     </section>
@@ -325,27 +242,24 @@
         <h2 class="section-title">Koleksi Terbatas</h2>
         <div class="product-grid">
             <div class="product-card">
-                <img src="img/jaket3.jpeg" alt="Jaket M65 Hijau Kancing">
+                <img src="img/jaket3.jpeg" alt="Jaket M65">
                 <div class="product-info">
                     <h3>Jaket M65 Hijau (Kancing)</h3>
                     <span class="price">Rp 200.000</span>
-                    <p>Jaket klasik bergaya M65 dengan detail kancing yang memperkuat karakter militernya. Menggunakan bahan American Drill berkualitas.</p>
                 </div>
             </div>
             <div class="product-card">
-                <img src="img/jaket2.jpeg" alt="Jaket M65 UK">
+                <img src="img/jaket2.jpeg" alt="Jaket M65">
                 <div class="product-info">
                     <h3>Jaket M65 Hijau (UK Flag)</h3>
                     <span class="price">Rp 210.000</span>
-                    <p>Sistem resleting praktis dengan detail bendera UK. Bahan American Drill kuat, nyaman, dan tegas untuk gaya kasual.</p>
                 </div>
             </div>
             <div class="product-card">
-                <img src="img/Jaket1.jpeg" alt="Jaket M65 USA">
+                <img src="img/Jaket1.jpeg" alt="Jaket M65">
                 <div class="product-info">
                     <h3>Jaket M65 Hijau (USA Flag)</h3>
                     <span class="price">Rp 210.000</span>
-                    <p>Resleting fungsional dengan detail bendera Amerika yang ikonik. Material premium untuk tampilan maskulin harian.</p>
                 </div>
             </div>
         </div>
@@ -371,9 +285,19 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="product">Pilih Model Jaket</label>
+                    <select id="product" required>
+                        <option value="">-- Pilih Model --</option>
+                        <option value="Jaket M65 Hijau (Kancing)">Jaket M65 Hijau (Kancing) - Rp 200.000</option>
+                        <option value="Jaket M65 Hijau (UK Flag)">Jaket M65 Hijau (UK Flag Resleting) - Rp 210.000</option>
+                        <option value="Jaket M65 Hijau (USA Flag)">Jaket M65 Hijau (USA Flag Resleting) - Rp 210.000</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
                     <label for="size">Pilih Ukuran</label>
                     <select id="size" required>
-                        <option value="">-- Pilih --</option>
+                        <option value="">-- Pilih Ukuran --</option>
                         <option value="S">S</option>
                         <option value="M">M</option>
                         <option value="L">L</option>
@@ -410,30 +334,27 @@
         document.getElementById('orderForm').addEventListener('submit', function(e) {
             e.preventDefault();
 
-            // Mengambil nilai input
             const name = document.getElementById('name').value;
             const address = document.getElementById('address').value;
             const phone = document.getElementById('phone').value;
+            const product = document.getElementById('product').value;
             const size = document.getElementById('size').value;
             const payment = document.getElementById('payment').value;
 
-            // Nomor tujuan
             const waNumber = "6288808057841"; 
 
-            // Format Pesan Sesuai Permintaan
             const message = `📝 Form Order
 👤 Nama : ${name}
 🏠 Alamat : ${address}
 📱 No. HP/WA : ${phone}
+📦 Produk : ${product} 
 📏 Ukuran : ${size}
 💳 Pembayaran
 🔹 Dana: 0857-1683-6399
 Nama : Khoiriah
 💰 Pilih: DP / Lunas : ${payment}
-👉 Tolong isi: jika bayar DP tulis DP, jika bayar lunas tulis Lunas
 ✅ Jangan lupa kirim bukti transfer setelah pembayaran ya, supaya pesanan bisa segera diproses 🙏`;
 
-            // Proses Redirect
             const encodedMessage = encodeURIComponent(message);
             window.open(`https://wa.me/${waNumber}?text=${encodedMessage}`, '_blank');
         });
